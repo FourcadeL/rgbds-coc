@@ -1,0 +1,66 @@
+{
+  "name": "rgbds-coc",
+  "version": "0.0.0-development",
+  "description": "A coc extension for rgbds (z80 gameboy assembly)",
+  "author": "FourcadeL <N/A>",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "keywords": [
+    "coc.nvim"
+  ],
+  "engines": {
+    "coc": "^0.0.82"
+  },
+  "scripts": {
+    "watch": "node esbuild.mjs --watch",
+    "build": "node esbuild.mjs",
+    "prepare": "node esbuild.mjs"
+  },
+  "devDependencies": {
+    "coc.nvim": "^0.0.83-next.18",
+    "esbuild": "^0.19.8",
+    "typescript": "^5.3.3"
+  },
+  "activationEvents": [
+    "*"
+  ],
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "rgbds-coc configuration",
+      "properties": {
+        "rgbds-coc.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable rgbds-coc extension"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "gbz80",
+        "extensions": [
+          ".asm",
+          ".z80",
+          ".inc",
+          ".s",
+          ".sm83"
+        ],
+        "aliases": [
+          "GBZ80",
+          "z80"
+        ],
+        "configuration": "./gbz80-configuration.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rgbds-coc.Command",
+        "title": "rgbds-coc command title"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode": "^1.1.37"
+  }
+}
